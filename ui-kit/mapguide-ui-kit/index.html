@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map Guide UI Kit — demo</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<script src="js/kit.js" defer></script>
+</head>
+<body class="mg-page">
+
+<!-- ============ THE MAP SCREEN ============ -->
+<div class="mg-app" data-mg-storage="demo-map-found">
+  <div class="mg-map" aria-label="Map. Drag to move, scroll to zoom.">
+    <div class="mg-map__world">
+      <svg class="mg-map__land" id="land" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <!-- Map buttons -->
+  <div class="mg-controls">
+    <button class="mg-fab" data-mg-zoom="in" aria-label="Zoom in">+</button>
+    <button class="mg-fab" data-mg-zoom="out" aria-label="Zoom out">−</button>
+    <button class="mg-fab" data-mg-zoom="fit" aria-label="Show the whole map">⤢</button>
+  </div>
+
+  <!-- Side menu -->
+  <aside class="mg-sidebar" aria-label="Map menu">
+    <button class="mg-sidebar__tab" aria-expanded="false">☰ Menu</button>
+    <div class="mg-sidebar__rail">
+      <button aria-current="true" aria-label="Places">📍</button>
+      <button aria-label="Routes">🧭</button>
+      <button aria-label="Saved">★</button>
+      <button aria-label="Settings">⚙</button>
+    </div>
+    <div class="mg-sidebar__body">
+      <div class="mg-brand">
+        <div class="mg-brand__name">Island Atlas<small>Interactive map</small></div>
+        <button class="mg-btn mg-btn--sm">Sign in</button>
+        <span class="mg-dot" title="Live"></span>
+      </div>
+      <label class="mg-search">
+        <span class="mg-search__icon">🔍</span><span class="mg-sr">Search</span>
+        <input type="search" placeholder="Search places or categories" autocomplete="off">
+        <button type="button" class="mg-search__clear" aria-label="Clear search" hidden>✕</button>
+      </label>
+      <div class="mg-split">
+        <button class="mg-btn" data-mg-all="show">Show all</button>
+        <button class="mg-btn" data-mg-all="hide">Hide all</button>
+      </div>
+      <div class="mg-split">
+        <button class="mg-btn" data-mg-hide-found aria-pressed="false"><span class="mg-check">✓</span> Found <span class="mg-count" data-mg-found-count>0</span></button>
+        <button class="mg-btn">☆ Favourites</button>
+      </div>
+      <div class="mg-progress" aria-hidden="true"><span></span></div>
+      <div class="mg-cats"></div>
+    </div>
+  </aside>
+
+  <button class="mg-more" data-mg-scroll="#guide">More content ⌄</button>
+  <div class="mg-toast">🌐 This site is also available in Portuguese. <a href="#">Switch</a><button data-mg-dismiss aria-label="Dismiss">✕</button></div>
+
+  <!-- Your places (the demo script below fills this in) -->
+  <script type="application/json" class="mg-data" id="map-data">{"categories":[],"markers":[]}</script>
+</div>
+
+<!-- ============ GUIDE PAGE BELOW THE MAP ============ -->
+<header class="mg-topbar" id="guide">
+  <span class="mg-logo-text">Island<b>Atlas</b></span>
+  <nav aria-label="Guide"><a href="#">Map</a><a href="#">Places</a><a href="#">Vehicles</a><a href="#">Characters</a><a href="#">Rankings</a></nav>
+  <select class="mg-select" style="width:auto" aria-label="Language"><option>English</option><option>Português</option></select>
+</header>
+
+<section class="mg-hero">
+  <div class="mg-hero__bg" aria-hidden="true">
+    <div style="background:linear-gradient(160deg,#3a2c4f,#141220)"></div>
+    <div style="background:linear-gradient(160deg,#ff9a62,#c33c7a 55%,#3b2b6b)"></div>
+    <div style="background:linear-gradient(160deg,#2a4a5a,#10161c)"></div>
+  </div>
+  <div class="mg-container">
+    <span class="mg-hero__tag">Out now · Every platform</span>
+    <h1 class="mg-sunset">Island Atlas</h1>
+    <p>Places, secrets, shops and side quests, all on one interactive map. <a class="mg-pill" href="#">🗺 Open the map</a></p>
+    <div class="mg-hero__actions">
+      <button class="mg-btn mg-btn--light" data-mg-scroll="body">Explore the map</button>
+      <a class="mg-btn mg-btn--ghost" href="#">Browse all places</a>
+    </div>
+  </div>
+</section>
+
+<section class="mg-section">
+  <div class="mg-container">
+    <h2 class="mg-title mg-h2">Guides and lists</h2>
+    <div class="mg-guides">
+      <a class="mg-guide" href="#"><span class="mg-guide__thumb">🛠️</span><span class="mg-guide__text"><span class="mg-guide__title">Tools <span class="mg-guide__arrow">→</span></span><span class="mg-guide__desc">Every tool by type, with stats and comparisons</span></span></a>
+      <a class="mg-guide" href="#"><span class="mg-guide__thumb">🏆</span><span class="mg-guide__text"><span class="mg-guide__title">Best picks <span class="mg-guide__arrow">→</span></span><span class="mg-guide__desc">The strongest items in each class, ranked</span></span></a>
+      <a class="mg-guide" href="#"><span class="mg-guide__thumb">🚗</span><span class="mg-guide__text"><span class="mg-guide__title">Vehicles <span class="mg-guide__arrow">→</span></span><span class="mg-guide__desc">All vehicles, with stats and ratings</span></span></a>
+      <a class="mg-guide" href="#"><span class="mg-guide__thumb">🦩</span><span class="mg-guide__text"><span class="mg-guide__title">Wildlife <span class="mg-guide__arrow">→</span></span><span class="mg-guide__desc">Where the rare animals live</span></span></a>
+      <a class="mg-guide" href="#"><span class="mg-guide__thumb">📜</span><span class="mg-guide__text"><span class="mg-guide__title">Quests <span class="mg-guide__arrow">→</span></span><span class="mg-guide__desc">Every story and side quest, in order</span></span></a>
+      <a class="mg-guide" href="#"><span class="mg-guide__thumb">🧑‍🤝‍🧑</span><span class="mg-guide__text"><span class="mg-guide__title">Characters <span class="mg-guide__arrow">→</span></span><span class="mg-guide__desc">The people you will meet</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="mg-section">
+  <div class="mg-container" style="max-width:720px">
+    <h2 class="mg-title mg-h2">Discover more</h2>
+    <div class="mg-linklist">
+      <div class="mg-linklist__head">Popular pages</div>
+      <a href="#">Collectibles guide <span>›</span></a>
+      <a href="#">Quest walkthrough <span>›</span></a>
+      <a href="#">Shop locations <span>›</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="mg-footer"><div class="mg-container">Island Atlas is a demo. Fan-made map style.</div></footer>
+<button class="mg-fab mg-to-top" aria-label="Back to top">↑</button>
+
+<!-- DEMO ONLY: draws a made-up island and places markers on it -->
+<script>
+  (function () {
+    // Coastline: a wobbly circle-ish shape
+    const pts = [], cx = 500, cy = 500;
+    for (let i = 0; i < 120; i++) {
+      const a = (i / 120) * Math.PI * 2;
+      const r = 1 + 0.09 * Math.sin(3 * a) + 0.06 * Math.sin(7 * a + 1) + 0.03 * Math.sin(13 * a);
+      pts.push([cx + Math.cos(a) * 250 * r, cy + Math.sin(a) * 360 * r]);
+    }
+    const d = 'M' + pts.map((p) => p.map((n) => n.toFixed(1)).join(',')).join('L') + 'Z';
+    const islet = 'M820,180 q40,-20 70,10 q20,40 -20,60 q-50,10 -60,-30 z';
+    document.getElementById('land').innerHTML = `
+      <path d="${d}" fill="#e9dcb4" stroke="#f6f1e2" stroke-width="6"/>
+      <path d="${islet}" fill="#e9dcb4" stroke="#f6f1e2" stroke-width="4"/>
+      <ellipse cx="430" cy="380" rx="90" ry="120" fill="#c9d79a"/>
+      <ellipse cx="560" cy="690" rx="70" ry="60" fill="#c9d79a"/>
+      <path d="M320,300 C420,420 520,380 640,520 S600,760 470,820" fill="none" stroke="#f6f1e2" stroke-width="10" stroke-linecap="round"/>
+      <path d="M360,620 L650,380" fill="none" stroke="#f6f1e2" stroke-width="7" stroke-linecap="round"/>`;
+
+    const categories = [
+      { id: 'home', name: 'Safe houses', icon: '🏠', color: '#f5b82e', group: 'Important' },
+      { id: 'garage', name: 'Garages', icon: '🚗', color: '#4cb2f0', group: 'Important' },
+      { id: 'event', name: 'Random events', icon: '❗', color: '#ef5a4c', group: 'Quests' },
+      { id: 'secret', name: 'Secrets', icon: '🥚', color: '#c58cf5', group: 'Quests' },
+      { id: 'shop', name: 'Shops', icon: '🛍', color: '#7bd36b', group: 'Shops' },
+      { id: 'atm', name: 'Cash machines', icon: '💳', color: '#f0874c', group: 'Shops' },
+      { id: 'food', name: 'Food', icon: '🍔', color: '#f5b82e', group: 'Shops' },
+    ];
+    // Seeded random so the demo looks the same every time
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const markers = []; const names = { home: 'House', garage: 'Garage', event: 'Event', secret: 'Secret', shop: 'Shop', atm: 'Cash machine', food: 'Diner' };
+    categories.forEach((c) => {
+      const n = 5 + Math.floor(rnd() * 8);
+      for (let i = 0; i < n; i++) {
+        const a = rnd() * Math.PI * 2, k = Math.sqrt(rnd()) * 0.78;
+        markers.push({ id: c.id + i, cat: c.id, x: +(50 + Math.cos(a) * 25 * k).toFixed(2), y: +(50 + Math.sin(a) * 36 * k).toFixed(2),
+                       title: `${names[c.id]} ${i + 1}`, text: 'A short note about this place goes here.' });
+      }
+    });
+    document.getElementById('map-data').textContent = JSON.stringify({ categories, markers });
+  })();
+</script>
+</body>
+</html>
