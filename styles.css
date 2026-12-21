@@ -95,13 +95,14 @@ main { max-width: 1340px; margin: 0 auto; padding: 22px 20px 0; }
 .tile {
   position: relative; border: 0; border-radius: 6px; padding: 0;
   background: var(--c-bg); color: var(--c-ink);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
   transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease, filter .2s ease;
 }
 .tile:hover, .tile:focus-visible { transform: scale(1.14); z-index: 2; box-shadow: 0 6px 18px rgba(30, 20, 60, .18); }
-.t-num { position: absolute; top: 3px; left: 5px; font-size: calc(var(--tile) * .16); font-weight: 600; }
-.t-sym { font-size: calc(var(--tile) * .4); font-weight: 600; line-height: 1; margin-top: calc(var(--tile) * .06); }
-.t-name { font-size: calc(var(--tile) * .135); font-weight: 600; max-width: 94%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
+/* number on its own line at the top, so it never touches the symbol */
+.t-num { align-self: flex-start; margin: calc(var(--tile) * .05) 0 0 calc(var(--tile) * .08); font-size: max(9px, calc(var(--tile) * .15)); font-weight: 600; line-height: 1; }
+.t-sym { font-size: calc(var(--tile) * .36); font-weight: 600; line-height: 1; margin-top: calc(var(--tile) * .02); }
+.t-name { font-size: max(7px, calc(var(--tile) * .13)); font-weight: 600; max-width: 94%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: calc(var(--tile) * .05); line-height: 1.1; }
 .t-count { position: absolute; top: -7px; right: -7px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 6px; display: none; }
 .tile.in-flask { box-shadow: inset 0 0 0 2px var(--c-ink); }
 .tile.in-flask .t-count { display: block; }
@@ -121,8 +122,9 @@ body[data-mode="mix"] .tile { cursor: copy; }
   position: relative; flex: none; width: calc(var(--tile) * 1.9); aspect-ratio: 1; border-radius: 10px;
   background: var(--c-bg); color: var(--c-ink); display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.pv-tile .t-num { font-size: 14px; top: 6px; left: 9px; }
-.pv-sym { font-size: calc(var(--tile) * .85); font-weight: 700; line-height: 1; }
+.pv-tile { justify-content: flex-start; }
+.pv-tile .t-num { position: static; align-self: flex-start; margin: 8px 0 0 10px; font-size: 14px; }
+.pv-sym { font-size: calc(var(--tile) * .62); font-weight: 700; line-height: 1; margin-top: 4px; }
 .pv-mass { font-size: 13px; font-weight: 600; margin-top: 4px; }
 .pv-text strong { display: block; font-size: clamp(18px, 2vw, 26px); letter-spacing: -.01em; }
 .pv-text p { margin: 6px 0 0; color: var(--muted); max-width: 46ch; font-size: 15px; }
