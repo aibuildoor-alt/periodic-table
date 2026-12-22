@@ -1,0 +1,41 @@
+/* Gallery UI Kit: change the look of a whole site here. */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&display=swap");
+:root {
+  color-scheme: dark;                       /* data-theme="light" / "auto" on <html> changes it */
+  --gl-font: "Libre Franklin", system-ui, sans-serif;
+  --gl-mono: "JetBrains Mono", ui-monospace, monospace;   /* every number and small label */
+
+  /* Surfaces go up in tiny steps: page, box, raised, pressed */
+  --gl-page: light-dark(#ffffff, #0a090d);
+  --gl-box: light-dark(#fbfafd, #100f14);
+  --gl-raised: light-dark(#f2f0f6, #1a1820);
+  --gl-pressed: light-dark(#e7e4ee, #27242f);
+  --gl-line: light-dark(#e4e1eb, #26232d);
+  --gl-line-2: light-dark(#cbc6d6, #3a3644);
+  --gl-edge: light-dark(#8a8498, #6f697d);  /* outlines of inputs and empty checkboxes */
+  --gl-ink: light-dark(#15131b, #ffffff);
+  --gl-soft: light-dark(#5c566b, #aeaaba);
+
+  --gl-accent: #6a57f5;                     /* filled buttons, selected outline */
+  --gl-accent-hover: #5a46e6;
+  --gl-on-accent: #ffffff;
+  --gl-accent-ink: light-dark(#5641dd, #a99eff);  /* accent as text */
+  --gl-up: light-dark(#0b7a3b, #4fc77c);
+  --gl-down: light-dark(#c02438, #ff7685);
+  --gl-warn: #ffc53d;
+
+  /* Rarity, from rare to common */
+  --gl-r1: light-dark(#a34a00, #ff9a3d); --gl-r2: light-dark(#9a24c4, #dd86ff);
+  --gl-r3: light-dark(#0067b0, #55b8ff); --gl-r4: light-dark(#5c566b, #aeaaba);
+
+  --gl-r: 8px; --gl-r-lg: 12px; --gl-pill: 999px;
+  --gl-pad: clamp(16px, 1.7vw, 24px);
+  --gl-side: 296px; --gl-panel: 360px;
+
+  --gl-fast: .15s linear;                               /* things that fade in */
+  --gl-tap: .2s ease-out;                               /* hover and press */
+  --gl-glide: .5s cubic-bezier(.22, 1, .36, 1);         /* slides, sliding buttons */
+  --gl-drawer: .5s cubic-bezier(.32, .72, 0, 1);        /* side panels and sheets */
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="auto"] { color-scheme: light dark; }
