@@ -158,3 +158,8 @@ html { color-scheme: dark; }
 
 /* charge chip */
 .f-charge { --c-bg: #2a2108; --c-ink: #ffd166; }
+
+/* more-about-it chips on the dark look */
+.info-chip.safety { background: #2a2108; color: #ffd166; border-color: #5c4510; }
+.info-chip.safety[data-tag="safe"] { background: #0d2a1a; color: #6ee7a0; border-color: #1f5b3a; }
+.info-chip.safety:is([data-tag="toxic"], [data-tag="very-toxic"], [data-tag="explosive"], [data-tag="radioactive"], [data-tag="corrosive"]) { background: #2e0f12; color: #ff8a8a; border-color: #6b1f25; }
