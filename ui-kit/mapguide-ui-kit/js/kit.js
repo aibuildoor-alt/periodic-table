@@ -250,3 +250,31 @@
   function init() { document.querySelectorAll('.mg-app').forEach(setupApp); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* ---------- Extra pieces — December 2026 ---------- */
+(() => {
+  /* Compare: chips with data-mg-facts="Fact|Fact". Pick two, then press the button */
+  document.addEventListener('click', (e) => {
+    const box = e.target.closest('.mg-compare');
+    if (!box) return;
+    const chip = e.target.closest('.mg-compare__chip'), go = box.querySelector('.mg-compare__go'), out = box.querySelector('.mg-compare__result');
+    const picked = () => [...box.querySelectorAll('.mg-compare__chip[aria-pressed="true"]')];
+    if (chip) {
+      const on = chip.getAttribute('aria-pressed') !== 'true';
+      if (on && picked().length >= 2) return;
+      chip.setAttribute('aria-pressed', String(on));
+      const n = picked().length;
+      box.classList.toggle('is-picking', n > 0);
+      box.querySelector('.mg-compare__count').textContent = n + ' of 2 picked';
+      go.disabled = n < 2;
+      out.replaceChildren();
+    } else if (e.target.closest('.mg-compare__go')) {
+      out.replaceChildren(...picked().map((c) => {
+        const d = document.createElement('div'), t = document.createElement('strong');
+        t.textContent = c.textContent; d.append(t);
+        (c.dataset.mgFacts || '').split('|').forEach((f) => { const p = document.createElement('p'); p.textContent = f; d.append(p); });
+        return d;
+      }));
+    }
+  });
+})();

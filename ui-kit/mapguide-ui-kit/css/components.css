@@ -220,3 +220,28 @@
 @media (prefers-reduced-motion: reduce) {
   .mg-page *, .mg-page *::before, .mg-page *::after { animation: none !important; transition: none !important; }
 }
+
+/* ==========================================================================
+   Extra pieces — December 2026. Own code, timed like the site that inspired
+   this kit.
+   ========================================================================== */
+/* Compare: pick two chips and a tray rises with the button */
+.mg-compare__chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.mg-compare__chip { min-height: 44px; padding: 0 18px; border: 1px solid var(--mg-line-2); border-radius: var(--mg-r-pill); background: var(--mg-fill-1); color: var(--mg-text); font: inherit; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
+.mg-compare__chip:hover { background: var(--mg-fill-2); }
+.mg-compare__chip[aria-pressed="true"] { border-color: var(--mg-sunset-1); color: var(--mg-sunset-1); }
+.mg-compare__tray { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--mg-line); border-radius: var(--mg-r-lg); background: var(--mg-card); opacity: 0; transform: translateY(6px); visibility: hidden; transition: opacity .2s, transform .25s ease-out, visibility 0s .25s; }
+.mg-compare.is-picking .mg-compare__tray { opacity: 1; transform: none; visibility: visible; transition: opacity .2s, transform .25s ease-out, visibility 0s; }
+.mg-compare__go { position: relative; overflow: hidden; }
+.mg-compare__go:disabled { opacity: .45; cursor: not-allowed; }
+.mg-compare__go:not(:disabled) { box-shadow: 0 0 0 3px var(--mg-sunset-1); }
+.mg-compare__go:not(:disabled)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); animation: mg-shine 4.5s ease-in-out infinite; }
+@keyframes mg-shine { 0%, 65% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.mg-compare__result { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.mg-compare__result:empty { display: none; }
+.mg-compare__result > div { padding: 16px; border: 1px solid var(--mg-line); border-radius: var(--mg-r-lg); background: var(--mg-card); }
+.mg-compare__result p { margin: 8px 0 0; color: var(--mg-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-page *, .mg-page *::before, .mg-page *::after, .mg-page ::backdrop { animation: none !important; transition: none !important; }
+}
