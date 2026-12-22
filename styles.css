@@ -277,3 +277,9 @@ button.mini:hover { border-color: var(--accent); }
   .found-btn { order: 7; }
   .search { flex: 1 1 120px; }
 }
+
+/* ---------- charge chip in the flask (makes ions) ---------- */
+.f-charge { --c-bg: #fef3c7; --c-ink: #92400e; }
+.f-q { display: flex; flex-direction: column; align-items: center; line-height: 1; min-width: 52px; }
+.f-q small { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .8; margin-bottom: 2px; }
+.f-btn:disabled { opacity: .35; cursor: default; }
