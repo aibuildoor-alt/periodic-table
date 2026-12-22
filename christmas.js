@@ -2,6 +2,7 @@
    live countdown strip, twinkling lights, falling snow in the header with an on/off button. */
 (function () {
   "use strict";
+  const T = window.I18N ? window.I18N.t : null;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const top = document.querySelector(".top");
 
@@ -15,8 +16,10 @@
   const p2 = n => String(n).padStart(2, "0");
   function text() {
     const ms = left();
-    if (ms === 0) return "🎄 <b>Merry Christmas!</b> Mix up something festive today";
+    if (ms === 0) return T ? T("xmDay") : "🎄 <b>Merry Christmas!</b> Mix up something festive today";
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+    const t = `${d}d ${p2(h)}h ${p2(m)}m ${p2(s)}s`;
+    if (T) return T("xmCount", { t });
     return `🎄 Christmas in <b class="xm-timer">${d}d ${p2(h)}h ${p2(m)}m ${p2(s)}s</b> · Try mixing C, O and O for the bubbles in your Christmas drinks`;
   }
   const strip = document.createElement("div");
@@ -63,7 +66,7 @@
 
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "xm-snowbtn"; btn.textContent = "❄";
-  btn.setAttribute("aria-label", "Snow on or off");
+  btn.setAttribute("aria-label", T ? T("snow") : "Snow on or off");
   btn.setAttribute("aria-pressed", String(on));
   btn.addEventListener("click", () => {
     on = !on; localStorage.setItem("xm-snow", on ? "on" : "off");
