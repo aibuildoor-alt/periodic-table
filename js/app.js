@@ -17,6 +17,7 @@
   const state = {
     mode: store.get("mode", "learn"),
     flask: store.get("flask", {}),            // { H: 2, O: 1 }
+    charge: store.get("charge", 0),           // extra charge: electrons taken away (+) or added (−)
     found: new Set(store.get("found", [])),   // compound ids
     current: null,                            // element open in the sheet
     catFilter: null
@@ -194,7 +195,9 @@
     if (--state.flask[sym] <= 0) delete state.flask[sym];
     saveFlask();
   }
-  function saveFlask() { store.set("flask", state.flask); renderFlask(); refreshTiles(); if (state.mode === "mix") idlePreview(); }
+  function saveFlask() {
+    if (!total()) state.charge = 0;
+    store.set("flask", state.flask); store.set("charge", state.charge); renderFlask(); refreshTiles(); if (state.mode === "mix") idlePreview(); }
   function bump(sym) {
     const chip = document.querySelector(`.f-chip[data-sym="${sym}"]`);
     if (chip) { chip.classList.remove("pop"); void chip.offsetWidth; chip.classList.add("pop"); }
@@ -215,13 +218,25 @@
       flaskItems.appendChild(chip);
     }
     const n = total();
+    if (n) {
+      // charge: take electrons away (+) or add them (−) to make an ion
+      const q = state.charge;
+      const chip = document.createElement("div");
+      chip.className = "f-chip f-charge"; chip.title = T("chargeTip");
+      chip.innerHTML = `<button class="f-btn" aria-label="${T("chargeAdd")}">−</button><span class="f-sym f-q"><small>${T("charge")}</small>${q ? chargeText(q) : "0"}</span><button class="f-btn" aria-label="${T("chargeTake")}">+</button>`;
+      const [minus, plus] = chip.querySelectorAll("button");
+      minus.disabled = q <= -4; plus.disabled = q >= 4;
+      minus.addEventListener("click", () => { state.charge--; saveFlask(); });
+      plus.addEventListener("click", () => { state.charge++; saveFlask(); });
+      flaskItems.prepend(chip); // first, so it is always in view
+    }
     $("#flaskSummary").innerHTML = n
-      ? `${hillFormula(state.flask).replace(/(\d+)/g, "<sub>$1</sub>")} · ${n} ${T(n > 1 ? "atomsN" : "atoms1")} · ${fmtMolar(molarMass(state.flask))} g/mol`
+      ? `${hillFormula(state.flask).replace(/(\d+)/g, "<sub>$1</sub>")}${state.charge ? `<sup>${chargeText(state.charge)}</sup>` : ""} · ${n} ${T(n > 1 ? "atomsN" : "atoms1")} · ${fmtMolar(molarMass(state.flask))} g/mol`
       : (state.mode === "mix" ? T("clickToAdd") : T("switchToMix"));
     mixBtn.disabled = !n;
     $("#flask").classList.toggle("has-items", n > 0);
   }
-  $("#clearFlask").addEventListener("click", () => { state.flask = {}; saveFlask(); });
+  $("#clearFlask").addEventListener("click", () => { state.flask = {}; state.charge = 0; saveFlask(); });
   mixBtn.addEventListener("click", mix);
 
   /* ---------- mixing ---------- */
@@ -229,12 +244,15 @@
 
   function mix() {
     const res = analyse(state.flask);
+    const q = state.charge;
+    let otherQ = [];
+    if (q) { otherQ = res.exact.filter(c => c.q !== q); res.exact = res.exact.filter(c => c.q === q); }
     const body = $("#resultBody");
     let html = "";
     if (res.exact.length) {
       const main = res.exact[0];
       const isNew = !state.found.has(main.id);
-      res.exact.forEach(c => state.found.add(c.id));
+      res.exact.filter(c => c.q === main.q).forEach(c => state.found.add(c.id));
       store.set("found", [...state.found]);
       updateFoundCount();
       html += resultCard(main, isNew);
@@ -246,9 +264,12 @@
       if (isNew) toast(T("newDiscoveryToast", { n: main.name }));
     } else {
       const f = hillFormula(state.flask);
-      html += `<p class="kicker">${T("noMatch")}</p><h2 id="resultTitle" class="formula">${formulaHTML(f)}</h2>
-        <p>${T("noMatchP")}</p>`;
-      if (res.predicted) {
+      html += `<p class="kicker">${T("noMatch")}</p><h2 id="resultTitle" class="formula">${formulaHTML(f, q)}</h2>
+        <p>${T(q ? "noIonP" : "noMatchP")}</p>`;
+      if (otherQ.length) {
+        html += `<h3>${T("otherCharge")}</h3><div class="mini-list">${otherQ.map(c => miniCard(c, true)).join("")}</div>`;
+      }
+      if (res.predicted && !q) {
         const p = res.predicted;
         const pName = window.I18N ? window.I18N.ionicName(p.metal, p.non, p.name) : p.name;
         html += `<div class="predict"><strong>${T("prediction")}: ${formulaHTML(p.f)}</strong>
@@ -268,7 +289,7 @@
     }
     body.innerHTML = html;
     body.querySelectorAll("[data-load]").forEach(b => b.addEventListener("click", () => {
-      state.flask = JSON.parse(b.dataset.load); saveFlask(); mix();
+      state.flask = JSON.parse(b.dataset.load); state.charge = +(b.dataset.q || 0); saveFlask(); mix();
     }));
     openModal("#result");
     molView.resize(); molView.start();
@@ -295,7 +316,7 @@
   }
   function miniCard(c, sameAtoms) {
     const known = state.found.has(c.id);
-    return `<button class="mini" data-load='${JSON.stringify(c.comp)}' title="${sameAtoms ? "" : T("loadAtoms")}">
+    return `<button class="mini" data-load='${JSON.stringify(c.comp)}' data-q="${c.q}" title="${sameAtoms ? "" : T("loadAtoms")}">
       <span class="mini-f">${formulaHTML(c.f, c.q)}</span>
       <span class="mini-n">${known || sameAtoms ? c.name : "???"}</span></button>`;
   }
@@ -315,12 +336,12 @@
       const got = list.filter(c => state.found.has(c.id));
       return `<section><h3>${title} <span class="muted">${got.length}/${list.length}</span></h3><div class="mini-list">
         ${list.map(c => state.found.has(c.id)
-          ? `<button class="mini" data-load='${JSON.stringify(c.comp)}'><span class="mini-f">${formulaHTML(c.f, c.q)}</span><span class="mini-n">${c.name}</span></button>`
+          ? `<button class="mini" data-load='${JSON.stringify(c.comp)}' data-q="${c.q}"><span class="mini-f">${formulaHTML(c.f, c.q)}</span><span class="mini-n">${c.name}</span></button>`
           : `<span class="mini locked" aria-label="${T("notFound")}"><span class="mini-f">?</span><span class="mini-n">${"•".repeat(Math.min(c.atoms, 6))}</span></span>`).join("")}
       </div></section>`;
     }).join("");
     grid.querySelectorAll("[data-load]").forEach(b => b.addEventListener("click", () => {
-      state.flask = JSON.parse(b.dataset.load); saveFlask(); closeModal("#found");
+      state.flask = JSON.parse(b.dataset.load); state.charge = +(b.dataset.q || 0); saveFlask(); closeModal("#found");
       if (state.mode !== "mix") setMode("mix");
       mix();
     }));
