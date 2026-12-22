@@ -6,6 +6,8 @@
   const $ = s => document.querySelector(s);
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const MAX_EACH = 20, MAX_TOTAL = 60;
+  const T = window.I18N ? window.I18N.t : (k => k);
+  const typeName = type => T("type." + type);
 
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem("atomix." + k)) ?? d; } catch { return d; } },
@@ -58,10 +60,10 @@
     if (state.mode === "mix") {
       const syms = Object.keys(state.flask);
       preview.innerHTML = syms.length
-        ? `<div class="pv-text"><strong>Mixing</strong><p>Bright tiles can join what's in your flask. Faded ones are not in any recipe with it.</p></div>`
-        : `<div class="pv-text"><strong>Mix mode</strong><p>Click elements to drop atoms into the flask, then press <b>Mix</b>. Try H, H and O.</p></div>`;
+        ? `<div class="pv-text"><strong>${T("mixingT")}</strong><p>${T("mixingP")}</p></div>`
+        : `<div class="pv-text"><strong>${T("mixModeT")}</strong><p>${T("mixModeP")}</p></div>`;
     } else {
-      preview.innerHTML = `<div class="pv-text"><strong>118 elements</strong><p>Point at an element to preview it. Click to open its 3D atom. Switch to <b>Mix</b> to build molecules and ions.</p></div>`;
+      preview.innerHTML = `<div class="pv-text"><strong>${T("idleT")}</strong><p>${T("idleP")}</p></div>`;
     }
   }
 
@@ -96,7 +98,8 @@
   function matchesSearch(el) {
     const q = search.value.trim().toLowerCase();
     if (!q) return true;
-    return el.name.toLowerCase().startsWith(q) || el.sym.toLowerCase() === q || String(el.z) === q;
+    const en = window.I18N ? window.I18N.enName(el.z - 1).toLowerCase() : "";
+    return el.name.toLowerCase().startsWith(q) || en.startsWith(q) || el.sym.toLowerCase() === q || String(el.z) === q;
   }
 
   function refreshTiles() {
@@ -117,11 +120,11 @@
   }
 
   /* ---------- mode ---------- */
-  document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
   function setMode(m) {
     state.mode = m; store.set("mode", m);
     document.body.dataset.mode = m;
-    document.querySelectorAll(".mode-btn").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mode === m)));
+    document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mode === m)));
     if (m === "mix") closeSheet();
     idlePreview(); refreshTiles(); renderFlask();
   }
@@ -134,8 +137,8 @@
     state.current = el;
     sheet.dataset.cat = el.cat;
     atomView.setElement(el, { ink: css(`--ink-${el.cat}`), electron: css(`--ink-${el.cat}`) });
-    const year = el.year === 0 ? "Known since ancient times" : el.year;
-    const temp = v => v == null ? "Unknown" : `${v} °C`;
+    const year = el.year === 0 ? T("ancient") : el.year;
+    const temp = v => v == null ? T("unknown") : `${v} °C`;
     const ions = el.ox.filter(x => x !== 0).map(x => el.sym + `<sup>${chargeText(x)}</sup>`).join("  ");
     const used = COMPOUNDS.filter(c => c.comp[el.sym]);
     sheetBody.innerHTML = `
@@ -146,19 +149,19 @@
       <span class="cat-dot" data-cat="${el.cat}">${CATS[el.cat]}</span>
       <p class="fact">${el.fact}</p>
       <dl class="facts">
-        <div><dt>Atomic mass</dt><dd>${fmtMass(el.mass)} u</dd></div>
-        <div><dt>Electrons per shell</dt><dd>${el.shells.join(", ")}</dd></div>
-        <div><dt>Group · Period</dt><dd>${el.group ?? "f-block"} · ${el.period}</dd></div>
-        <div><dt>Common ions</dt><dd>${ions || "Does not usually form ions"}</dd></div>
-        <div><dt>Electronegativity</dt><dd>${el.en ?? "Unknown"}</dd></div>
-        <div><dt>Melting point</dt><dd>${temp(el.melt)}</dd></div>
-        <div><dt>Boiling point</dt><dd>${temp(el.boil)}</dd></div>
-        <div><dt>Density</dt><dd>${el.density == null ? "Unknown" : el.density + " g/cm³"}</dd></div>
-        <div><dt>Discovered</dt><dd>${year}</dd></div>
+        <div><dt>${T("atomicMass")}</dt><dd>${fmtMass(el.mass)} u</dd></div>
+        <div><dt>${T("shells")}</dt><dd>${el.shells.join(", ")}</dd></div>
+        <div><dt>${T("groupPeriod")}</dt><dd>${el.group ?? T("fblock")} · ${el.period}</dd></div>
+        <div><dt>${T("commonIons")}</dt><dd>${ions || T("noIons")}</dd></div>
+        <div><dt>${T("en")}</dt><dd>${el.en ?? T("unknown")}</dd></div>
+        <div><dt>${T("melt")}</dt><dd>${temp(el.melt)}</dd></div>
+        <div><dt>${T("boil")}</dt><dd>${temp(el.boil)}</dd></div>
+        <div><dt>${T("density")}</dt><dd>${el.density == null ? T("unknown") : el.density + " g/cm³"}</dd></div>
+        <div><dt>${T("discovered")}</dt><dd>${year}</dd></div>
       </dl>
       <div class="sheet-actions">
-        <button class="btn primary" id="addCurrent">Add ${el.sym} to flask</button>
-        <span class="muted small">${used.length ? `In ${used.length} recipe${used.length > 1 ? "s" : ""} in the lab` : "Not in any lab recipe yet"}</span>
+        <button class="btn primary" id="addCurrent">${T("addToFlask", { s: el.sym })}</button>
+        <span class="muted small">${used.length ? T(used.length > 1 ? "inRecipesN" : "inRecipes1", { n: used.length }) : T("noRecipes")}</span>
       </div>`;
     $("#addCurrent").addEventListener("click", () => { addAtom(el.sym); });
     sheet.setAttribute("aria-hidden", "false");
@@ -182,7 +185,7 @@
   function total() { return Object.values(state.flask).reduce((a, b) => a + b, 0); }
   function addAtom(sym, n = 1) {
     const cur = state.flask[sym] || 0;
-    if (cur + n > MAX_EACH || total() + n > MAX_TOTAL) { toast("The flask is full for that element"); return; }
+    if (cur + n > MAX_EACH || total() + n > MAX_TOTAL) { toast(T("flaskFull")); return; }
     state.flask[sym] = cur + n;
     saveFlask(); bump(sym);
   }
@@ -205,7 +208,7 @@
       const el = BY_SYMBOL[s];
       const chip = document.createElement("div");
       chip.className = "f-chip"; chip.dataset.sym = s; chip.dataset.cat = el.cat;
-      chip.innerHTML = `<button class="f-btn" aria-label="Remove one ${el.name}">−</button><span class="f-sym">${s}<sub>${state.flask[s] > 1 ? state.flask[s] : ""}</sub></span><button class="f-btn" aria-label="Add one ${el.name}">+</button>`;
+      chip.innerHTML = `<button class="f-btn" aria-label="${T("removeOne", { n: el.name })}">−</button><span class="f-sym">${s}<sub>${state.flask[s] > 1 ? state.flask[s] : ""}</sub></span><button class="f-btn" aria-label="${T("addOne", { n: el.name })}">+</button>`;
       const [minus, plus] = chip.querySelectorAll("button");
       minus.addEventListener("click", () => removeAtom(s));
       plus.addEventListener("click", () => addAtom(s));
@@ -213,8 +216,8 @@
     }
     const n = total();
     $("#flaskSummary").innerHTML = n
-      ? `${hillFormula(state.flask).replace(/(\d+)/g, "<sub>$1</sub>")} · ${n} atom${n > 1 ? "s" : ""} · ${fmtMolar(molarMass(state.flask))} g/mol`
-      : (state.mode === "mix" ? "Click elements to add atoms" : "Switch to <b>Mix</b> and click elements");
+      ? `${hillFormula(state.flask).replace(/(\d+)/g, "<sub>$1</sub>")} · ${n} ${T(n > 1 ? "atomsN" : "atoms1")} · ${fmtMolar(molarMass(state.flask))} g/mol`
+      : (state.mode === "mix" ? T("clickToAdd") : T("switchToMix"));
     mixBtn.disabled = !n;
     $("#flask").classList.toggle("has-items", n > 0);
   }
@@ -236,29 +239,32 @@
       updateFoundCount();
       html += resultCard(main, isNew);
       if (res.exact.length > 1) {
-        html += `<h3>The same atoms can also be</h3><div class="mini-list">${res.exact.slice(1).map(c => miniCard(c, true)).join("")}</div>`;
+        html += `<h3>${T("sameAtomsAlso")}</h3><div class="mini-list">${res.exact.slice(1).map(c => miniCard(c, true)).join("")}</div>`;
       }
       molView.setFormula(main.comp, window.Chem);
-      $("#molNote").textContent = main.type === "Ionic compound" ? "Simple model of one formula unit · drag to turn" : "Simple 3D model · drag to turn";
-      if (isNew) toast(`New discovery: ${main.name}!`);
+      $("#molNote").textContent = main.type === "Ionic compound" ? T("unitNote") : T("simpleNote");
+      if (isNew) toast(T("newDiscoveryToast", { n: main.name }));
     } else {
       const f = hillFormula(state.flask);
-      html += `<p class="kicker">No match</p><h2 id="resultTitle" class="formula">${formulaHTML(f)}</h2>
-        <p>These atoms don't make anything in our lab list. Real chemistry needs the right amounts of each atom.</p>`;
+      html += `<p class="kicker">${T("noMatch")}</p><h2 id="resultTitle" class="formula">${formulaHTML(f)}</h2>
+        <p>${T("noMatchP")}</p>`;
       if (res.predicted) {
         const p = res.predicted;
-        html += `<div class="predict"><strong>Prediction: ${formulaHTML(p.f)}</strong>
-          <p>${p.metal.name} likes to lose ${p.plus} electron${p.plus > 1 ? "s" : ""} (${p.metal.sym}<sup>${chargeText(p.plus)}</sup>) and ${p.non.name.toLowerCase()} likes to gain ${-p.minus} (${p.non.sym}<sup>${chargeText(p.minus)}</sup>). Balance the charges and you get <b>${p.name}</b>.</p>
-          <button class="btn small-btn" data-load='${JSON.stringify(p.comp)}'>Use these amounts</button></div>`;
+        const pName = window.I18N ? window.I18N.ionicName(p.metal, p.non, p.name) : p.name;
+        html += `<div class="predict"><strong>${T("prediction")}: ${formulaHTML(p.f)}</strong>
+          <p>${T("predictP", { metal: window.I18N && window.I18N.lang === "pt" ? p.metal.name.toLowerCase() : p.metal.name, plus: p.plus, electrons: T(p.plus > 1 ? "electronN" : "electron1"),
+            mion: `${p.metal.sym}<sup>${chargeText(p.plus)}</sup>`, non: p.non.name.toLowerCase(), minus: -p.minus,
+            nion: `${p.non.sym}<sup>${chargeText(p.minus)}</sup>`, name: pName })}</p>
+          <button class="btn small-btn" data-load='${JSON.stringify(p.comp)}'>${T("useAmounts")}</button></div>`;
       }
       molView.setFormula(state.flask, window.Chem);
-      $("#molNote").textContent = "Your atoms · drag to turn";
+      $("#molNote").textContent = T("yourAtomsNote");
     }
     if (res.sameSet.length) {
-      html += `<h3>Try other amounts of the same elements</h3><div class="mini-list">${res.sameSet.slice(0, 8).map(c => miniCard(c)).join("")}</div>`;
+      html += `<h3>${T("tryOther")}</h3><div class="mini-list">${res.sameSet.slice(0, 8).map(c => miniCard(c)).join("")}</div>`;
     }
     if (res.bigger.length) {
-      html += `<h3>Add more elements to make</h3><div class="mini-list">${res.bigger.slice(0, 6).map(c => miniCard(c)).join("")}</div>`;
+      html += `<h3>${T("addMore")}</h3><div class="mini-list">${res.bigger.slice(0, 6).map(c => miniCard(c)).join("")}</div>`;
     }
     body.innerHTML = html;
     body.querySelectorAll("[data-load]").forEach(b => b.addEventListener("click", () => {
@@ -268,7 +274,7 @@
     molView.resize(); molView.start();
   }
 
-  function typeBadge(c) { return `<span class="type-badge" data-type="${c.type}">${c.type}</span>`; }
+  function typeBadge(c) { return `<span class="type-badge" data-type="${c.type}">${typeName(c.type)}</span>`; }
   function resultCard(c, isNew) {
     const mass = molarMass(c.comp);
     const parts = Object.keys(c.comp).map(s => {
@@ -276,20 +282,20 @@
       return `<div class="bar-row"><span>${s}</span><div class="bar"><i data-cat="${BY_SYMBOL[s].cat}" style="width:${share.toFixed(1)}%"></i></div><span>${share.toFixed(1)}%</span></div>`;
     }).join("");
     return `
-      <p class="kicker">${isNew ? "✨ New discovery" : "You made"}</p>
+      <p class="kicker">${isNew ? T("newDiscovery") : T("youMade")}</p>
       <h2 id="resultTitle" class="formula">${formulaHTML(c.f, c.q)}</h2>
       <p class="result-name">${c.name} ${typeBadge(c)}</p>
       <p class="fact">${c.fact}</p>
       <dl class="facts compact">
-        <div><dt>Molar mass</dt><dd>${fmtMolar(mass)} g/mol</dd></div>
-        <div><dt>Atoms</dt><dd>${c.atoms}</dd></div>
-        <div><dt>Charge</dt><dd>${c.q ? chargeText(c.q) + (c.q > 0 ? " (lost electrons)" : " (gained electrons)") : "Neutral"}</dd></div>
+        <div><dt>${T("molarMass")}</dt><dd>${fmtMolar(mass)} g/mol</dd></div>
+        <div><dt>${T("atomsL")}</dt><dd>${c.atoms}</dd></div>
+        <div><dt>${T("charge")}</dt><dd>${c.q ? chargeText(c.q) + (c.q > 0 ? T("lost") : T("gained")) : T("neutral")}</dd></div>
       </dl>
-      <h3>Mass of each element</h3>${parts}`;
+      <h3>${T("massShare")}</h3>${parts}`;
   }
   function miniCard(c, sameAtoms) {
     const known = state.found.has(c.id);
-    return `<button class="mini" data-load='${JSON.stringify(c.comp)}' title="${sameAtoms ? "" : "Load these atoms into the flask"}">
+    return `<button class="mini" data-load='${JSON.stringify(c.comp)}' title="${sameAtoms ? "" : T("loadAtoms")}">
       <span class="mini-f">${formulaHTML(c.f, c.q)}</span>
       <span class="mini-n">${known || sameAtoms ? c.name : "???"}</span></button>`;
   }
@@ -299,18 +305,18 @@
   $("#openFound").addEventListener("click", () => {
     const grid = $("#foundGrid");
     $("#foundIntro").textContent = state.found.size
-      ? `You have found ${state.found.size} of ${COMPOUNDS.length}. Click one to put its atoms in the flask.`
-      : `Nothing yet. Switch to Mix, add atoms and press Mix. There are ${COMPOUNDS.length} things to find.`;
-    const groups = [["Molecules", c => c.type === "Molecule" || c.type === "Element molecule"],
-                    ["Ionic compounds", c => c.type === "Ionic compound"],
-                    ["Ions", c => c.q !== 0]];
+      ? T("foundSome", { n: state.found.size, all: COMPOUNDS.length })
+      : T("foundNone", { all: COMPOUNDS.length });
+    const groups = [[T("molecules"), c => c.type === "Molecule" || c.type === "Element molecule"],
+                    [T("ionic"), c => c.type === "Ionic compound"],
+                    [T("ions"), c => c.q !== 0]];
     grid.innerHTML = groups.map(([title, test]) => {
       const list = COMPOUNDS.filter(test);
       const got = list.filter(c => state.found.has(c.id));
       return `<section><h3>${title} <span class="muted">${got.length}/${list.length}</span></h3><div class="mini-list">
         ${list.map(c => state.found.has(c.id)
           ? `<button class="mini" data-load='${JSON.stringify(c.comp)}'><span class="mini-f">${formulaHTML(c.f, c.q)}</span><span class="mini-n">${c.name}</span></button>`
-          : `<span class="mini locked" aria-label="Not found yet"><span class="mini-f">?</span><span class="mini-n">${"•".repeat(Math.min(c.atoms, 6))}</span></span>`).join("")}
+          : `<span class="mini locked" aria-label="${T("notFound")}"><span class="mini-f">?</span><span class="mini-n">${"•".repeat(Math.min(c.atoms, 6))}</span></span>`).join("")}
       </div></section>`;
     }).join("");
     grid.querySelectorAll("[data-load]").forEach(b => b.addEventListener("click", () => {

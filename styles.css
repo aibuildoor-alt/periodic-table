@@ -266,3 +266,14 @@ button.mini:hover { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- language switch (EN / PT) ---------- */
+.lang .mode-btn { padding: 8px 12px; min-width: 44px; }
+@media (max-width: 820px) {
+  /* one small button on phones: it shows the other language */
+  .lang { order: 6; }
+  .lang .mode-btn[aria-checked="true"] { display: none; }
+  .lang .mode-btn { min-width: 40px; padding: 8px 10px; }
+  .found-btn { order: 7; }
+  .search { flex: 1 1 120px; }
+}
