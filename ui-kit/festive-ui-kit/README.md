@@ -66,3 +66,13 @@ It has no logos, photos, text, brand names or paid fonts from that site. The dem
 - The promo bar and hero slider pause while the browser tab is hidden.
 - For people who choose "reduce motion" on their device, the snow, twinkling and sliding all turn off.
 - Prices are shown in euros (`pt-PT`). Change `money()` in `kit.js` for another currency.
+
+## New pieces (December 2026)
+
+Timed like the movements measured on the site that inspired this kit. The code is new.
+
+| Piece | How to use it |
+|---|---|
+| **Message strip** | now drops down from the top (1s), like the original |
+| **Festive loader** | `fx-loader` with the same text twice; the red one is painted in (2.5s) |
+| **Loading placeholder** | `fx-skeleton` + `--pic`, `--short` |

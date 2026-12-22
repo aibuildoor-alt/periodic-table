@@ -335,3 +335,30 @@
   .fx-reveal { opacity: 1; transform: none; }
   .fx-snow { display: none; }
 }
+
+/* ==========================================================================
+   Extra pieces — December 2026. Own code, timed like the site that inspired
+   this kit.
+   ========================================================================== */
+/* Message strip: messages drop down from the top, one second each, as on the original */
+.fx-promo__msg { transform: translateY(-100%); transition: transform 1s linear, opacity 1s linear; }
+.fx-promo__msg.is-active { transform: none; }
+.fx-promo__msg.is-leaving { transform: translateY(100%); }
+
+/* Festive loader: the word is painted in from left to right */
+.fx-loader { display: inline-grid; font-family: var(--fx-serif); font-size: clamp(26px, 5vw, 40px); line-height: 1.3; }
+.fx-loader > * { grid-area: 1 / 1; }
+.fx-loader > :first-child { color: var(--fx-line); }
+.fx-loader > :last-child { color: var(--fx-red); animation: fx-loader 2.5s ease infinite; }
+@keyframes fx-loader { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* Loading placeholder: grey shapes with a light passing over them */
+.fx-skeleton { display: block; min-height: 14px; border-radius: var(--fx-r-card); background: linear-gradient(90deg, var(--fx-linen) 30%, #faf8f3 50%, var(--fx-linen) 70%) 0 0 / 200% 100%; animation: fx-skeleton 1.5s ease infinite; }
+.fx-skeleton--pic { min-height: 140px; }
+.fx-skeleton--short { width: 55%; }
+.fx-skeleton + .fx-skeleton { margin-top: 12px; }
+@keyframes fx-skeleton { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-page *, .fx-page *::before, .fx-page *::after, .fx-page ::backdrop { animation: none !important; transition: none !important; }
+}
