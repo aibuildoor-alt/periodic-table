@@ -64,7 +64,9 @@
       /* christmas */
       xmDay: "🎄 <b>Merry Christmas!</b> Mix up something festive today",
       xmCount: "🎄 Christmas in <b class=\"xm-timer\">{t}</b> · Try mixing C, O and O for the bubbles in your Christmas drinks",
-      xmDayUnit: "d", snow: "Snow on or off"
+      xmDayUnit: "d", snow: "Snow on or off",
+      noResultsT: "No element found", noResultsP: "Nothing matches “{q}”. Try a name like gold, a symbol like Fe, or a number like 26.",
+      underPressure: " (only under high pressure)", sublimes: " (turns straight into gas)"
     },
     pt: {
       title: "Atomix · Tabela periódica e laboratório de moléculas",
@@ -113,7 +115,9 @@
       tip: "Dica: esconde grupos para te concentrares. No modo <b>Misturar</b>, os quadrados apagados não se juntam ao frasco.",
       xmDay: "🎄 <b>Feliz Natal!</b> Mistura hoje algo de festivo",
       xmCount: "🎄 Faltam <b class=\"xm-timer\">{t}</b> para o Natal · Experimenta misturar C, O e O para as bolhas das bebidas de Natal",
-      xmDayUnit: "d", snow: "Ligar ou desligar a neve"
+      xmDayUnit: "d", snow: "Ligar ou desligar a neve",
+      noResultsT: "Nenhum elemento encontrado", noResultsP: "Nada corresponde a “{q}”. Experimenta um nome como ouro, um símbolo como Fe ou um número como 26.",
+      underPressure: " (só a pressão muito alta)", sublimes: " (passa logo a gás)"
     }
   };
 

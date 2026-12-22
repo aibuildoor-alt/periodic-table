@@ -5,7 +5,7 @@
   const CATS = window.CATEGORIES;
   const $ = s => document.querySelector(s);
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const MAX_EACH = 20, MAX_TOTAL = 60;
+  const MAX_EACH = 60, MAX_TOTAL = 80; // C60 needs 60 carbons, sucrose 22 hydrogens
   const T = window.I18N ? window.I18N.t : (k => k);
   const typeName = type => T("type." + type);
 
@@ -118,6 +118,10 @@
       t.classList.toggle("in-flask", n > 0);
       t.querySelector(".t-count").textContent = n ? "×" + n : "";
     }
+    if (q && !ELEMENTS.some(matchesSearch)) {
+      preview.removeAttribute("data-cat"); preview.dataset.none = "1";
+      preview.innerHTML = `<div class="pv-text"><strong>${T("noResultsT")}</strong><p>${T("noResultsP", { q: q.replace(/[<>&"]/g, "") })}</p></div>`;
+    } else if (preview.dataset.none) { delete preview.dataset.none; idlePreview(); }
   }
 
   /* ---------- mode ---------- */
@@ -140,6 +144,7 @@
     atomView.setElement(el, { ink: css(`--ink-${el.cat}`), electron: css(`--ink-${el.cat}`) });
     const year = el.year === 0 ? T("ancient") : el.year;
     const temp = v => v == null ? T("unknown") : `${v} °C`;
+    const sublimes = el.melt != null && el.boil != null && el.melt > el.boil;
     const ions = el.ox.filter(x => x !== 0).map(x => el.sym + `<sup>${chargeText(x)}</sup>`).join("  ");
     const used = COMPOUNDS.filter(c => c.comp[el.sym]);
     sheetBody.innerHTML = `
@@ -155,8 +160,8 @@
         <div><dt>${T("groupPeriod")}</dt><dd>${el.group ?? T("fblock")} · ${el.period}</dd></div>
         <div><dt>${T("commonIons")}</dt><dd>${ions || T("noIons")}</dd></div>
         <div><dt>${T("en")}</dt><dd>${el.en ?? T("unknown")}</dd></div>
-        <div><dt>${T("melt")}</dt><dd>${temp(el.melt)}</dd></div>
-        <div><dt>${T("boil")}</dt><dd>${temp(el.boil)}</dd></div>
+        <div><dt>${T("melt")}</dt><dd>${temp(el.melt)}${sublimes ? T("underPressure") : ""}</dd></div>
+        <div><dt>${T("boil")}</dt><dd>${temp(el.boil)}${sublimes ? T("sublimes") : ""}</dd></div>
         <div><dt>${T("density")}</dt><dd>${el.density == null ? T("unknown") : el.density + " g/cm³"}</dd></div>
         <div><dt>${T("discovered")}</dt><dd>${year}</dd></div>
       </dl>
@@ -312,7 +317,8 @@
         <div><dt>${T("atomsL")}</dt><dd>${c.atoms}</dd></div>
         <div><dt>${T("charge")}</dt><dd>${c.q ? chargeText(c.q) + (c.q > 0 ? T("lost") : T("gained")) : T("neutral")}</dd></div>
       </dl>
-      <h3>${T("massShare")}</h3>${parts}`;
+      <h3>${T("massShare")}</h3>${parts}
+      ${window.Details ? window.Details.html(c) : ""}`;
   }
   function miniCard(c, sameAtoms) {
     const known = state.found.has(c.id);
@@ -351,19 +357,34 @@
   /* ---------- modals & toast ---------- */
   let lastFocus = null;
   function openModal(sel) {
-    lastFocus = document.activeElement;
-    const m = $(sel); m.setAttribute("aria-hidden", "false");
+    const act = document.activeElement;
+    if (!act || !act.closest(".modal")) lastFocus = act; // keep the place to return to outside the dialogs
+    const m = $(sel); m.inert = false; m.setAttribute("aria-hidden", "false");
     m.querySelector(".modal-close").focus();
   }
   function closeModal(sel) {
-    const m = $(sel); m.setAttribute("aria-hidden", "true");
+    const m = $(sel);
+    // move focus out first, so it is never left inside a hidden dialog
+    if (lastFocus && document.contains(lastFocus) && !m.contains(lastFocus)) lastFocus.focus();
+    else if (m.contains(document.activeElement)) document.activeElement.blur();
+    m.setAttribute("aria-hidden", "true"); m.inert = true;
     if (sel === "#result") molView.stop();
-    if (lastFocus) lastFocus.focus();
   }
   document.querySelectorAll(".modal").forEach(m => {
     m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) closeModal("#" + m.id); });
   });
+  document.querySelectorAll('.modal[aria-hidden="true"]').forEach(m => { m.inert = true; });
   document.addEventListener("keydown", e => {
+    const openM = document.querySelector('.modal[aria-hidden="false"]');
+    if (e.key === "Tab" && openM) { // keep keyboard focus inside the open dialog
+      const f = [...openM.querySelectorAll("button, [href], input, [tabindex]:not([tabindex='-1'])")].filter(n => !n.disabled && n.offsetParent);
+      if (f.length) {
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
     if (e.key !== "Escape") return;
     const open = document.querySelector('.modal[aria-hidden="false"]');
     if (open) closeModal("#" + open.id);
@@ -381,6 +402,8 @@
 
   /* ---------- start ---------- */
   table.addEventListener("mouseleave", idlePreview);
+  const h1 = document.createElement("h1"); h1.className = "sr-only"; h1.textContent = document.title;
+  document.querySelector("main").prepend(h1);
   updateFoundCount();
   setMode(state.mode);
 })();
