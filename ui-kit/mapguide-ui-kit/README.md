@@ -74,3 +74,11 @@ Put `class="mg-page"` on `<body>`. Every class starts with `mg-`.
 - **Guide page**: the "More content" button scrolls down to it, and an ↑ button appears to go back up.
 
 All movement turns off for people who set "reduce motion" on their device.
+
+## New pieces (December 2026)
+
+Timed like the movements measured on the site that inspired this kit. The code is new.
+
+| Piece | How to use it |
+|---|---|
+| **Compare two things** | `mg-compare` › `mg-compare__chip` buttons with `data-mg-facts="Fact\|Fact"`, `mg-compare__tray`, `mg-compare__go`, `mg-compare__result`. The tray rises, and a light passes over the button every 4.5s. |
