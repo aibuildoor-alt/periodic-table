@@ -155,3 +155,6 @@ html { color-scheme: dark; }
 .table-wrap::-webkit-scrollbar-track, .flask-items::-webkit-scrollbar-track, .sheet-body::-webkit-scrollbar-track, .modal-card::-webkit-scrollbar-track { background: transparent; }
 .table-wrap::-webkit-scrollbar-thumb, .flask-items::-webkit-scrollbar-thumb, .sheet-body::-webkit-scrollbar-thumb, .modal-card::-webkit-scrollbar-thumb { background: #3a3d47; border-radius: 99px; }
 .table-wrap::-webkit-scrollbar-thumb:hover { background: #555966; }
+
+/* charge chip */
+.f-charge { --c-bg: #2a2108; --c-ink: #ffd166; }
