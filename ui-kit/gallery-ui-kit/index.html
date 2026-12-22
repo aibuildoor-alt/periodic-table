@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery UI Kit demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3 28 12 16 29 4 12z' fill='%236a57f5'/></svg>">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/components.css">
+</head>
+<body class="gl-page">
+<div class="gl-notice" id="demo"><span><strong>Demo shop:</strong> <span class="gl-soft">the gems are made up and drawn by code.</span></span><button class="gl-btn gl-btn--icon gl-btn--bare" type="button" data-gl-dismiss aria-label="Close notice">✕</button></div>
+<header class="gl-top">
+  <button class="gl-btn gl-btn--icon gl-btn--bare gl-only-s" type="button" data-gl-drawer="#menu" aria-label="Open menu"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="gl-logo" href="#"><i><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 6-9 11L3 10zM3 10h18"/></svg></i>Facet</a>
+  <nav aria-label="Main"><a class="gl-btn gl-btn--bare" href="#home">Discover</a>
+    <div class="gl-menu"><button class="gl-btn gl-btn--bare" type="button" data-gl-menu aria-expanded="false">Explore <svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="gl-menu__list" hidden><a href="#collection">Collection</a><a href="#item">One gem</a><a href="#parts">Small pieces</a></div></div></nav>
+  <div class="gl-top__end"><button class="gl-btn gl-btn--bare" type="button" data-gl-find><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search <span class="gl-kbd">/</span></button></div>
+</header>
+<dialog class="gl-drawer" id="menu" aria-label="Menu"><button class="gl-btn gl-btn--icon gl-btn--bare" type="button" data-gl-close aria-label="Close menu">✕</button><a href="#home">Discover</a><a href="#collection">Collection</a><a href="#item">One gem</a><a href="#parts">Small pieces</a></dialog>
+<main>
+<section class="gl-home" id="home">
+  <div><div class="gl-hero" aria-label="Featured"><div class="gl-hero__track" id="slides"></div></div><div class="gl-hero__bars"></div></div>
+  <div><h2 class="gl-h2">Moving today</h2><ul class="gl-rank" id="rank"></ul></div>
+</section>
+<section id="collection">
+  <div class="gl-banner"><div class="gl-banner__art" id="art"></div>
+    <div class="gl-banner__id"><span class="gl-thumb" id="logo"></span><div><h1 class="gl-h1">The Quarry</h1><div class="gl-row"><span class="gl-badge">120 GEMS</span><span class="gl-badge">SINCE 2026</span></div></div></div>
+    <div class="gl-banner__stats"><div><span class="gl-label">Lowest price</span><strong id="low"></strong></div><div><span class="gl-label">This week</span><strong class="gl-up">+4.2%</strong></div><div><span class="gl-label">Owners</span><strong>86</strong></div></div>
+    <button class="gl-btn gl-btn--icon" type="button" data-gl-fold aria-expanded="true" aria-label="Fold the banner"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-6 6m0-5v5h5M4 20l6-6m-5 0h5v5"/></svg></button></div>
+  <div class="gl-tabs" role="tablist" aria-label="Collection"><button role="tab" type="button" aria-selected="true" aria-controls="t-items" id="b-items">Gems</button><button role="tab" type="button" aria-selected="false" aria-controls="t-about" id="b-about">About</button></div>
+  <div role="tabpanel" id="t-items" aria-labelledby="b-items"><div id="quarry"></div></div>
+  <div role="tabpanel" id="t-about" aria-labelledby="b-about" hidden style="padding:32px var(--gl-pad);max-width:65ch"><p>Use this tab for the story behind your collection. The filters, sorting and views on the other tab all come from one list of items.</p></div>
+</section>
+<section class="gl-item" id="item"></section>
+<section id="parts" style="padding:32px var(--gl-pad);display:grid;gap:20px;border-top:1px solid var(--gl-line)">
+  <h2 class="gl-h2">Small pieces</h2>
+  <div class="gl-row"><button class="gl-btn gl-btn--main" type="button" id="say">Show a message</button><button class="gl-btn" type="button">Outline</button><button class="gl-btn" type="button" disabled>Not now</button><button class="gl-btn gl-btn--icon" type="button" aria-label="Favourite" data-gl-tip="Favourite">☆</button></div>
+  <div class="gl-row"><span class="gl-badge">LABEL</span><span class="gl-badge gl-rare gl-rare--1">1 of a kind</span><span class="gl-badge gl-rare gl-rare--2">Epic</span><span class="gl-badge gl-rare gl-rare--3">Rare</span><span class="gl-badge gl-rare">Common</span></div>
+  <div><div class="gl-seg" data-gl-seg aria-label="Period"><button value="day" aria-checked="false">Day</button><button value="week" aria-checked="true">Week</button><button value="year" aria-checked="false">Year</button></div></div>
+  <div style="display:grid;gap:12px;max-width:420px" aria-label="Loading" role="img"><div class="gl-skeleton" style="height:120px"></div><div class="gl-skeleton"></div><div class="gl-skeleton" style="width:60%"></div></div>
+</section>
+</main>
+<footer class="gl-status"><span class="gl-live">Live</span><span>120 gems</span><a href="#collection">Collection</a><div class="gl-seg" data-gl-theme aria-label="Theme"><button value="light">Light</button><button value="dark">Dark</button><button value="auto">Auto</button></div></footer>
+<script src="js/kit.js"></script>
+<script>
+/* Demo data only: 120 made-up gems, each drawn from its own number */
+const COL={Violet:['#8f6bff',255],Teal:['#27c4b4',174],Amber:['#ffb02e',39],Rose:['#ff5d8a',343],Lime:['#a6d93a',79],Ice:['#8fd0ff',205]},CUT=['Round','Emerald','Star','Kite'],PLACE=['North shaft','River bed','Old tunnel','Glass cave','Salt field'],NAME=['Ember','Mist','Harbour','Willow','Comet','Lantern','Pebble','Aurora','Thistle','Echo'];
+const rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+function gem(n,h,cut){const k=[10,8,10,6][cut],c=[];for(let i=0;i<k;i++){const a=(i+.5)/k*2*Math.PI-Math.PI/2,r=cut===2&&i%2?52:cut===3?(i%3?62:80):74;c.push([100+Math.cos(a)*r*(cut===1?.78:1),100+Math.sin(a)*r])}
+ const inner=c.map(([x,y])=>[100+(x-100)*.48,100+(y-100)*.48]),p=a=>a.map(q=>q.map(v=>v.toFixed(1)).join()).join(' ');
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="hsl(${h} 32% ${12+rnd(n+7)*9}%)"/>${c.map((q,i)=>{const j=(i+1)%k,l=34+rnd(n*k+i)*38;return `<polygon points="${p([q,c[j],inner[j],inner[i]])}" fill="hsl(${h+rnd(n+i)*26-13} 78% ${l}%)"/>`}).join('')}<polygon points="${p(inner)}" fill="hsl(${h} 88% 72%)"/><polygon points="${p([inner[0],inner[1],inner[2],[100,100]])}" fill="#fff" opacity=".35"/></svg>`}
+const RARE=[['Epic',2],['Rare',3],['Common',4]];
+const gems=Array.from({length:120},(_,i)=>{const n=i+1,color=Object.keys(COL)[Math.floor(rnd(n)*6)],cut=Math.floor(rnd(n+300)*4),w=+(rnd(n+90)*9+.6).toFixed(1),r=rnd(n+50),rare=r>.93?0:r>.7?1:2,price=Math.round(18+w*9+[260,90,0][rare]+rnd(n+11)*30);
+ return{id:n,title:NAME[i%10]+' '+n,media:gem(n,COL[color][1]+rnd(n+3)*14,cut),price,value:'€'+price,note:w+' carats',color,cut:CUT[cut],place:PLACE[Math.floor(rnd(n+500)*5)],weight:w,rare:RARE[rare][0],rk:RARE[rare][1],sale:rnd(n+77)>.35?'For sale':'Not for sale'}});
+const badge=g=>`<span class="gl-badge gl-rare gl-rare--${g.rk}">${g.rare}</span>`,spark=(n,c)=>`<svg class="gl-spark ${c}" viewBox="0 0 64 28" aria-hidden="true"><path d="M2 ${8+rnd(n)*16}${[1,2,3,4,5,6].map(i=>` L${2+i*10} ${(4+rnd(n*9+i)*20).toFixed(1)}`).join('')}"/></svg>`;
+document.getElementById('slides').innerHTML=[5,18,42].map((n,i)=>{const g=gems[n];return `<div class="gl-slide"><div class="gl-slide__art" style="background:linear-gradient(120deg,hsl(${COL[g.color][1]} 45% 20%),hsl(${COL[g.color][1]+50} 50% 10%))"><div style="width:min(46%,380px);border-radius:50%;overflow:hidden">${g.media}</div></div><h2 class="gl-h1">${['The Quarry','Night finds','Glass cave'][i]}</h2><div class="gl-stats"><div><span class="gl-label">Lowest price</span><strong>€${Math.min(...gems.map(x=>x.price))+[0,12,31][i]}</strong></div><div><span class="gl-label">Gems</span><strong>${[120,34,22][i]}</strong></div></div></div>`}).join('');
+document.getElementById('rank').innerHTML=[3,27,64,81,99].map((n,i)=>{const g=gems[n],up=i%3!==2;return `<li><a href="#item" data-show="${g.id}"><span class="gl-thumb">${g.media}</span><b>${g.title}</b><span>${g.value}<br><span class="${up?'gl-up':'gl-down'}">${up?'+':'−'}${(rnd(n)*9+.4).toFixed(1)}%</span></span></a></li>`}).join('');
+document.getElementById('art').innerHTML=`<div style="display:flex;height:100%">${gems.slice(20,28).map(g=>`<div style="flex:1 0 220px">${g.media}</div>`).join('')}</div>`;document.getElementById('logo').innerHTML=gems[5].media;
+document.getElementById('low').textContent='€'+Math.min(...gems.map(g=>g.price));
+const share=(k,g)=>Math.round(gems.filter(x=>x[k]===g[k]).length/gems.length*100);
+function show(g){document.getElementById('item').innerHTML=`<div class="gl-item__pic">${g.media}</div><div class="gl-item__info"><h2 class="gl-h1">${g.title}</h2><div class="gl-row">${badge(g)}<span class="gl-badge">GEM ${g.id}</span></div><div class="gl-panelbox"><div class="gl-trio"><div><span class="gl-label">Weight</span><strong>${g.weight} ct</strong></div><div><span class="gl-label">Cut</span><strong>${g.cut}</strong></div><div><span class="gl-label">Status</span><strong>${g.sale}</strong></div></div><span class="gl-label">Price</span><div class="gl-row"><span class="gl-price">${g.value}</span>${spark(g.id,'gl-up')}</div><div class="gl-duo"><button class="gl-btn gl-btn--big" type="button" data-say="Offer sent">Make offer</button><button class="gl-btn gl-btn--main gl-btn--big" type="button" data-say="${g.title} is in your bag">Add to bag</button></div></div><h3 class="gl-h2">Traits</h3><div class="gl-traits">${['color','cut','place','rare'].map(k=>{const s=share(k,g);return `<div class="gl-trait"><span class="gl-label">${({color:'Colour',cut:'Cut',place:'Found in',rare:'Rarity'})[k]}</span><strong>${g[k]}</strong><div><span class="gl-badge gl-rare gl-rare--${s<10?1:s<18?2:s<26?3:4}">${s}%</span></div></div>`}).join('')}</div></div>`}
+show(gems[8]);
+let dots;const quarry=GalleryKit.gallery('#quarry',{url:true,items:gems,searchKeys:['color','cut','place'],sorts:[{id:'low',label:'Price low to high',key:'price'},{id:'high',label:'Price high to low',key:'price',dir:-1},{id:'heavy',label:'Heaviest first',key:'weight',dir:-1},{id:'name',label:'Name',key:'title'}],
+ facets:[{key:'sale',label:'Status',type:'chips',open:true,options:[{value:'',label:'All'},{value:'For sale',label:'For sale'},{value:'Not for sale',label:'Not for sale'}]},{key:'color',label:'Colour',open:true,options:Object.entries(COL).map(([k,v])=>({value:k,label:k,color:v[0]}))},{key:'cut',label:'Cut'},{key:'rare',label:'Rarity'},{key:'place',label:'Found in'}],
+ columns:[{key:'rare',label:'Rarity',wide:true,html:badge},{key:'weight',label:'Carats',num:true,wide:true},{key:'place',label:'Found in',wide:true},{key:'price',label:'Price',num:true,format:v=>'€'+v}],
+ text:{items:'gems',search:'Search gems',act:'Add to bag',panel:'Chart'},max:40,sum:s=>'€'+s.reduce((a,g)=>a+g.price,0),onAct:s=>GalleryKit.toast(s.length>1?s.length+' gems are in your bag':s[0].title+' is in your bag'),
+ onOpen:g=>{show(g);document.getElementById('item').scrollIntoView({behavior:'smooth'})},panel:(el,list)=>{el.innerHTML='<h3 class="gl-h2">Price by weight</h3><div></div>';dots=GalleryKit.chart(el.lastChild,gems.map(g=>({id:g.id,x:g.weight,y:g.price,label:g.title,color:COL[g.color][0]})),{label:'Price of each gem by weight',start:'0.6 ct',end:'9.6 ct',format:v=>'€'+Math.round(v),hint:'Point at a dot to see the gem.',onPick:id=>{show(gems[id-1]);GalleryKit.toast(gems[id-1].title+' is open below')}});dots.only(new Set(list.map(g=>g.id)))},onFilter:l=>dots?.only(new Set(l.map(g=>g.id)))});
+GalleryKit.finder({text:{placeholder:'Search Facet'},groups:[{id:'gems',label:'Gems',items:gems.map(g=>({title:g.title,sub:g.value+' · '+g.color,media:g.media,words:[g.color,g.cut],go:()=>{show(g);document.getElementById('item').scrollIntoView()}}))},{id:'colours',label:'Colours',items:Object.keys(COL).map(c=>({title:c,sub:gems.filter(g=>g.color===c).length+' gems',media:gems.find(g=>g.color===c).media,go:()=>{quarry.reset();quarry.filter('color',c);document.getElementById('collection').scrollIntoView()}}))}]});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]'),r=e.target.closest('[data-show]');if(s)GalleryKit.toast(s.dataset.say);if(r)show(gems[r.dataset.show-1])});document.getElementById('say').onclick=()=>GalleryKit.toast('Saved');
+</script>
+</body>
+</html>

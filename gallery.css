@@ -1,0 +1,118 @@
+/* Gallery look for Atomix, from the Gallery UI Kit (ui-kit/gallery-ui-kit).
+   Loads after styles.css and the kit's two style files. gallery.js builds the filters, views and chart. */
+:root {
+  --bg: var(--gl-page); --panel: var(--gl-box); --text: var(--gl-ink); --muted: var(--gl-soft); --line: var(--gl-line);
+  --accent: var(--gl-accent); --accent-ink: var(--gl-on-accent); --shadow: 0 18px 50px rgba(0, 0, 0, .5);
+  --top: 64px; --flask: 68px; --sheet: 400px;
+  /* element groups: deep tint + bright ink. Keep these as plain hex: the 3D atoms read them */
+  --bg-am: #2a1d10; --ink-am: #ffb35c;  --bg-ae: #29240d; --ink-ae: #f5d45a;  --bg-tm: #0f2133; --ink-tm: #6cc4ff;
+  --bg-pt: #0f2a1c; --ink-pt: #6ee7a1;  --bg-md: #0b2a28; --ink-md: #5eead4;  --bg-nm: #1e1838; --ink-nm: #b49bff;
+  --bg-hl: #2e1224; --ink-hl: #ff7ab8;  --bg-ng: #301218; --ink-ng: #ff7a8a;  --bg-la: #181c3a; --ink-la: #9aa8ff;
+  --bg-ac: #2f1a0e; --ink-ac: #ff9a5c;  --bg-un: #1c1f26; --ink-un: #a7b0c0;
+}
+body { padding-bottom: var(--flask); font-family: var(--gl-font); }
+main { max-width: none; margin: 0; padding: 0; transition: margin var(--gl-drawer); }
+.legend, .hint, .top > .search { display: none; }
+.muted { font-weight: 400; }
+
+/* top bar */
+.top { z-index: 30; min-height: 64px; padding: 8px var(--gl-pad); gap: 8px; background: color-mix(in srgb, var(--gl-page) 90%, transparent); }
+.brand { font-weight: 700; font-size: 20px; letter-spacing: 0; margin-right: 8px; }
+.brand-mark { background: radial-gradient(circle, var(--gl-ink) 0 4px, transparent 5px); }
+.brand-mark::before { border-color: var(--gl-accent-ink); } .brand-mark::after { border-color: var(--ink-tm); }
+.top .atx-find { margin-left: auto; }
+.mode { padding: 2px; background: var(--gl-raised); }
+.mode-btn { padding: 0 16px; font-weight: 500; font-size: 15px; transition: background var(--gl-tap), color var(--gl-tap); }
+.mode-btn:hover { color: var(--gl-ink); }
+.mode-btn[aria-checked="true"] { background: var(--gl-page); box-shadow: inset 0 0 0 1px var(--gl-line-2); font-weight: 600; }
+.lang .mode-btn { min-width: 44px; padding: 0 10px; }
+.found-btn { min-height: 40px; background: var(--gl-box); border-color: var(--gl-line-2); font: 500 15px/1 var(--gl-mono); }
+.found-btn:hover { background: var(--gl-raised); }
+
+/* gallery sits under the top bar and above the flask */
+.gl-side, .gl-panel { top: var(--top); height: calc(100dvh - var(--top) - var(--flask)); }
+.gl-tools { top: var(--top); }
+.gl-items[data-view="ptable"] { display: block; }
+.gl-items[data-view="table"] { overflow-x: auto; }
+.gl-card__pic { background: var(--c-bg); }
+.atx-art { color: var(--c-ink); background: var(--c-bg); }
+.atx-art text { fill: currentColor; font: 600 44px var(--gl-font); text-anchor: middle; }
+.atx-art circle { fill: none; stroke: currentColor; }
+.gl-thumb .atx-art circle { display: none; } .gl-thumb .atx-art text { font-size: 100px; }
+.gl-card__pic .atx-art g { transform-origin: 100px 100px; transition: rotate 1.2s cubic-bezier(.22, 1, .36, 1); }
+.gl-card:hover .atx-art g { rotate: 60deg; } .gl-card:hover .atx-art g:nth-of-type(even) { rotate: -60deg; }
+[data-id].is-dim { opacity: .42; } [data-id].is-dim:is(:hover, :focus-within) { opacity: 1; }
+.gl-card.is-current::after { box-shadow: inset 0 0 0 2px var(--gl-accent); } tr.is-current { background: color-mix(in srgb, var(--gl-accent) 14%, transparent); }
+.gl-card[data-count]::before { content: attr(data-count); position: absolute; z-index: 4; top: 10px; left: 10px; padding: 2px 9px; border-radius: var(--gl-pill); background: var(--gl-accent); color: #fff; font: 600 14px/1.5 var(--gl-mono); }
+
+/* the periodic table grows and shrinks with the space it has */
+.table-wrap { container-type: inline-size; padding: 14px 0 12px; scrollbar-width: thin; scrollbar-color: var(--gl-line-2) transparent; }
+.ptable { --tile: clamp(44px, calc((100cqw - 68px) / 18), 76px); }
+.tile { border-radius: 4px; justify-content: center; transition: scale var(--gl-tap), box-shadow var(--gl-tap), opacity var(--gl-tap); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 26%, transparent); }
+.tile:hover, .tile:focus-visible { transform: none; scale: 1.1; box-shadow: inset 0 0 0 1px var(--c-ink), 0 8px 24px #000a; }
+.t-num { position: absolute; top: 4px; left: 5px; margin: 0; font: 500 max(11px, calc(var(--tile) * .17))/1 var(--gl-mono); }
+.t-sym { font-size: calc(var(--tile) * .38); margin-top: calc(var(--tile) * .2); }
+.t-name { display: none; font-size: 11px; font-weight: 500; }
+@container (min-width: 1340px) { .t-name { display: block; } .t-sym { margin-top: 12px; } }
+.t-count { font-family: var(--gl-mono); font-size: 13px; }
+.tile.in-flask { box-shadow: inset 0 0 0 2px var(--gl-accent); } .tile.current { box-shadow: 0 0 0 2px var(--gl-page), 0 0 0 4px var(--gl-accent-ink); z-index: 1; }
+.tile.dim, .tile.gl-off { opacity: .16; filter: none; } .tile:is(.dim, .gl-off):is(:hover, :focus-visible) { opacity: 1; }
+.fmark { font: 500 13px var(--gl-mono); border-top-color: var(--gl-line-2); }
+.pv-tile { border-radius: var(--gl-r); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 40%, transparent); } .pv-tile .t-num { font-size: 15px; } .pv-mass { font: 500 14px var(--gl-mono); }
+.pv-text strong { font-weight: 600; font-size: clamp(22px, 2.4cqw, 30px); letter-spacing: 0; } .pv-text p { font-size: 16px; }
+
+/* element panel on the right */
+.sheet { top: var(--top); bottom: var(--flask); width: var(--sheet); background: var(--gl-page); border-left: 1px solid var(--gl-line); box-shadow: none; transition: transform var(--gl-drawer), visibility 0s .5s; visibility: hidden; }
+.sheet[aria-hidden="false"] { visibility: visible; transition: transform var(--gl-drawer), visibility 0s; }
+.icon-btn { background: var(--gl-raised); transition: background var(--gl-tap), scale var(--gl-tap); } .icon-btn:hover { background: var(--gl-pressed); } .icon-btn:active { scale: .95; }
+.stage { background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c-ink, var(--gl-accent)) 14%, transparent), transparent 70%); } .stage canvas { height: 270px; } .stage-note { font-size: 14px; }
+.sheet-head h2, .modal-card h2 { font-weight: 600; letter-spacing: 0; } .num-badge { border-radius: 4px; font: 600 16px/1.6 var(--gl-mono); }
+.facts dd, .bar-row span { font-family: var(--gl-mono); font-weight: 500; font-size: 15px; } .bar-row { grid-template-columns: 34px 1fr 60px; }
+.btn { font-weight: 600; transition: scale var(--gl-tap), background var(--gl-tap); } .btn:active { scale: .97; } .btn.primary:hover { filter: none; background: var(--gl-accent-hover); }
+.btn.ghost, .small-btn { background: var(--gl-box); border: 1px solid var(--gl-line-2); } :is(.btn.ghost, .small-btn):hover { background: var(--gl-raised); }
+
+/* flask = the bar at the bottom */
+.flask, body.sheet-open .flask { left: 0; right: 0; bottom: 0; width: auto; transform: none; border-width: 1px 0 0; border-radius: 0; background: var(--gl-page); box-shadow: none; padding: 9px var(--gl-pad); z-index: 32; }
+body[data-mode="mix"] .flask { border-color: var(--gl-accent); }
+.flask-label strong { font-size: 16px; } .flask-label { font-size: 14px; } .flask-label #flaskSummary { font-family: var(--gl-mono); }
+.flask:not(.has-items) #flaskSummary { font-family: var(--gl-font); }
+.f-chip { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 35%, transparent); } .f-btn { background: #ffffff1a; } .f-btn:hover { background: #ffffff33; } .f-charge { --c-bg: #2a2108; --c-ink: #ffd166; } .f-q small { font-size: 12px; text-transform: none; letter-spacing: 0; }
+
+/* windows */
+.modal { background: #000000b0; z-index: 60; } .modal-card { background: var(--gl-box); border: 1px solid var(--gl-line-2); border-radius: var(--gl-r-lg); box-shadow: none; }
+.mol-stage { border-radius: var(--gl-r); border: 1px solid var(--gl-line); background: radial-gradient(circle at 50% 45%, #6a57f530, transparent 70%); }
+.kicker { font: 500 15px var(--gl-mono); letter-spacing: 0; text-transform: none; color: var(--gl-accent-ink); }
+.type-badge { border-radius: 4px; font: 500 14px/1.5 var(--gl-mono); text-transform: none; letter-spacing: 0; padding: 1px 8px; background: var(--gl-pressed); color: var(--gl-ink); }
+.type-badge[data-type="Ionic compound"] { background: #2a1d10; color: #ffb35c; } .type-badge:is([data-type="Ion"], [data-type="Polyatomic ion"]) { background: #2e1224; color: #ff7ab8; }
+.bar { background: var(--gl-pressed); } .predict { background: var(--gl-raised); border-color: var(--gl-line-2); border-radius: var(--gl-r); }
+.mini { border-radius: var(--gl-r); background: var(--gl-page); } button.mini:hover { background: var(--gl-raised); border-color: var(--gl-line-2); } .mini-n { font-size: 14px; }
+.mini.locked, .mini.locked .mini-n { background: none; color: var(--gl-edge); }
+.info-chip { font-size: 14px; } .info-chip.safety { background: #2a2108; color: #ffd166; border-color: #5c4510; } .info-chip.safety[data-tag="safe"] { background: #0d2a1a; color: #6ee7a0; border-color: #1f5b3a; }
+.info-chip.safety:is([data-tag="toxic"], [data-tag="very-toxic"], [data-tag="explosive"], [data-tag="radioactive"], [data-tag="corrosive"]) { background: #2e0f12; color: #ff8a8a; border-color: #6b1f25; }
+.toast { background: var(--gl-raised); color: var(--gl-ink); border: 1px solid var(--gl-line-2); font-weight: 600; z-index: 70; }
+
+/* chart panel */
+.atx-panel { display: grid; gap: 16px; } .atx-panel .gl-chart circle { stroke-width: 1.2; }
+.atx-got { border-top: 1px solid var(--gl-line); padding-top: 18px; display: grid; gap: 10px; } .atx-got > div { display: flex; justify-content: space-between; }
+.atx-bar { height: 8px; border-radius: 4px; background: var(--gl-pressed); overflow: hidden; } .atx-bar i { display: block; height: 100%; background: var(--gl-accent); border-radius: 4px; transition: width var(--gl-glide); }
+
+@media (min-width: 1001px) { body.sheet-open main { margin-right: var(--sheet); } }
+@media (max-width: 1000px) {
+  .gl-side, .gl-panel { top: auto; height: auto; } .gl-tools { position: static; }
+  .sheet { top: auto; bottom: 0; width: 100vw; height: 88dvh; z-index: 40; border: 1px solid var(--gl-line-2); border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
+  .mode-btn, .found-btn { min-height: 44px; }
+}
+@media (max-width: 700px) {
+  .top { flex-wrap: wrap; } .brand { margin-right: auto; } .top .atx-find { margin: 0; width: 44px; padding: 0; font-size: 0; gap: 0; } .top .lang { order: 0; } .top .found-btn { order: 0; padding: 0 12px; }
+  .top .mode:not(.lang) { order: 9; flex: 1 0 100%; } .top .mode:not(.lang) .mode-btn { flex: 1; }
+  .flask { gap: 8px 12px; } .flask-actions .btn { padding: 0 16px; } .flask:not(.has-items) .flask-items { display: none; } .f-btn { width: 44px; height: 44px; }
+  .modal-card { padding: 18px; } .gl-tools .gl-seg { flex: 0 1 auto; }
+}
+tr[data-count] .gl-table__name::after { content: "✓"; padding: 2px 9px; border-radius: var(--gl-pill); background: var(--gl-accent); color: #fff; }
+
+/* small fixes */
+body:has(#result[aria-hidden="false"]) .toast { display: none; }   /* the result window already says "New discovery" */
+.stage-note { position: static; padding: 4px 0 8px; }
+.gl-thumb .atx-art text { translate: 0 20px; }
+@media (max-width: 1000px) { .top .gl-kbd { display: none; } }
+@media (max-width: 700px) { .preview { padding: 0 6px; } .preview p { display: none; } .atx-find .gl-ico { width: 22px; height: 22px; } }

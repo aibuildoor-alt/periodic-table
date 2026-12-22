@@ -14,6 +14,7 @@ A static website (HTML, CSS, JavaScript, no build step, no database).
 - `js/chem.js`: chemistry logic (shells, formulas, matching, predictions).
 - `js/render3d.js`: the 3D atom and molecule drawings (plain canvas, no libraries).
 - `js/app.js`: page behaviour.
+- `gallery.css`, `gallery.js`: the look, filters, views, search window and chart, built with the Gallery UI Kit in `ui-kit/gallery-ui-kit`.
 
 ## Run locally
 Open with any static server, e.g. the `periodic-table` preview (port 8095) in `.claude/launch.json`.

@@ -406,4 +406,9 @@
   document.querySelector("main").prepend(h1);
   updateFoundCount();
   setMode(state.mode);
+  /* used by the gallery look (gallery.js) */
+  window.Atomix = {
+    add: addAtom, open: openSheet, found: state.found,
+    make(comp, q) { state.flask = { ...comp }; state.charge = q || 0; saveFlask(); if (state.mode !== "mix") setMode("mix"); mix(); }
+  };
 })();
