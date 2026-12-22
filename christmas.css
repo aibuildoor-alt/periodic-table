@@ -1,0 +1,30 @@
+/* Christmas look, from the Lantern UI Kit (ui-kit/lantern-ui-kit).
+   Loads last. To take it off, revert the one commit that added it. */
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Overpass:wght@400;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap");
+@font-face{font-family:"LnDot";src:local("Arial"),local("Roboto"),local("Helvetica");unicode-range:U+B7}
+
+/* strip with the countdown, hanging lantern, market band */
+.xm-strip{background:#7a1f2b;color:#fff;text-align:center;padding:10px 16px;font:400 16px/1.35 "LnDot","Overpass",system-ui,sans-serif;text-wrap:balance}
+.xm-strip b{white-space:nowrap;color:#ffe0a0;font-variant-numeric:tabular-nums}
+.ln-lantern{position:absolute;z-index:3;width:66px;height:auto;overflow:visible;transform-origin:50% 0;animation:ln-swing 3.2s ease-in-out infinite alternate;pointer-events:none}
+.ln-lantern__glow{animation:ln-flicker 2.4s ease-in-out infinite}
+@keyframes ln-swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}@keyframes ln-flicker{50%{opacity:.62}}
+.xm-band{position:relative;height:clamp(200px,26vw,300px);background:#211824;overflow:hidden}
+.ln-still .ln-lantern,.ln-still .ln-lantern *{animation:none}
+@media(prefers-reduced-motion:reduce){.ln-lantern,.ln-lantern *{animation:none!important}.xm-snowbtn{display:none!important}}
+@media print{.xm-strip,.xm-band,.ln-scene,.ln-lantern,.xm-snowbtn{display:none!important}}
+
+/* Atomix. The element group colours stay, because they carry meaning. */
+:root{--gl-page:#1b131d;--gl-box:#251a27;--gl-raised:#322433;--gl-pressed:#443241;--gl-line:#3f2f3e;--gl-line-2:#5d4858;--gl-edge:#9a8391;--gl-ink:#fff8f1;--gl-soft:#d3bfba;
+--gl-accent:#9c2a3a;--gl-accent-hover:#b03445;--gl-accent-ink:#f0cf8e;--gl-font:"LnDot","Overpass",system-ui,sans-serif;--xm:42px}
+@media(min-width:1001px){:root{--top:106px!important}}   /* bar + countdown strip; gallery.js only measures the bar */
+.brand,.pv-text strong,.sheet-head h2,.modal-card h2,.result-name,.atx-panel h2,.found-grid h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400!important;font-synthesis:none}
+.brand{font-size:24px}.xm-strip{height:var(--xm);padding-block:0;line-height:var(--xm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:sticky;top:0;z-index:31}
+.top{top:var(--xm);background:#211824;overflow:hidden}.top>*:not(canvas){position:relative;z-index:1}.top .ln-scene{opacity:.8}
+.mode-btn[aria-checked=true]{background:#d9b877;color:#2a1c10;box-shadow:none}
+.btn.primary{background:#d9b877;color:#2a1c10}.btn.primary:hover{background:#ecd09a}
+.atx-bar i{background:#d9b877}.toast::before{content:"🎄 "}
+.xm-snowbtn{width:44px;height:44px;flex:none;border:1px solid var(--gl-line-2);border-radius:50%;background:var(--gl-box);color:#fff8f1;font-size:18px;line-height:1}.xm-snowbtn:hover{background:var(--gl-raised)}.xm-snowbtn[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.xm-band{height:clamp(220px,24vw,340px);margin-top:20px}
+@media(max-width:1000px){.xm-strip{position:static;height:auto;line-height:1.35;padding-block:9px;white-space:normal}.top{top:0}}
+@media(max-width:700px){.top .mode:not(.lang){flex:1 0 calc(100% - 60px)}.top .xm-snowbtn{order:10}.brand{font-size:21px}}

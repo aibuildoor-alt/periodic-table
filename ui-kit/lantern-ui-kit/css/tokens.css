@@ -1,0 +1,20 @@
+/* Lantern UI Kit: change the look here. */
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Overpass:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
+@font-face{font-family:"LnDot";src:local("Arial"),local("Roboto"),local("Helvetica");unicode-range:U+B7}
+:root {
+  /* night */
+  --ln-night: #211824; --ln-plum: #4a3438; --ln-on-dark: #fff8f1; --ln-on-dark-soft: #ead9d3;
+  /* accents */
+  --ln-wine: #7a1f2b; --ln-wine-deep: #5f1420; --ln-pine: #1f4a3a; --ln-gold: #d9b877; --ln-gold-deep: #7d5f28;
+  /* page theme: [data-ln-theme] on a section slowly recolours the whole page */
+  --ln-page: #f7f1ea; --ln-tint: #eee2d3; --ln-soft: #e3d2b8; --ln-ink: #35261f; --ln-title: #4d3a2c; --ln-muted: #6b574a; --ln-line: #dccbb6;
+  /* type */
+  --ln-title-font: "Abril Fatface", "Playfair Display", Georgia, serif;
+  --ln-caps-font: "Sofia Sans Extra Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --ln-text-font: "Source Serif 4", Georgia, serif; --ln-ui-font: "LnDot", "Overpass", system-ui, sans-serif;
+  /* shape and motion */
+  --ln-radius: 14px; --ln-ease: cubic-bezier(.65, 0, .35, 1); --ln-slow: 1s; --ln-shadow: 0 18px 44px -18px rgba(53, 28, 30, .45);
+}
+.ln-page[data-ln-now="rose"] { --ln-page: #f6efee; --ln-tint: #ecdfdf; --ln-soft: #e0c9c8; --ln-ink: #342627; --ln-title: #523a3e; --ln-muted: #6d5658; --ln-line: #dcc8c8; }
+.ln-page[data-ln-now="pine"] { --ln-page: #eef1ea; --ln-tint: #dfe6da; --ln-soft: #c6d5c3; --ln-ink: #22302a; --ln-title: #1f4a3a; --ln-muted: #50635a; --ln-line: #c8d3c4; }
+.ln-page[data-ln-now="night"] { --ln-page: #211824; --ln-tint: #33262f; --ln-soft: #4a3438; --ln-ink: #fff8f1; --ln-title: #f3dcae; --ln-muted: #d9c6c1; --ln-line: #55414a; }
