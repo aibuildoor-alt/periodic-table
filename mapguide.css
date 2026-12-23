@@ -165,6 +165,6 @@ html { color-scheme: dark; }
 .info-chip.safety:is([data-tag="toxic"], [data-tag="very-toxic"], [data-tag="explosive"], [data-tag="radioactive"], [data-tag="corrosive"]) { background: #2e0f12; color: #ff8a8a; border-color: #6b1f25; }
 
 /* teacher tools (science.css) in the dark map guide look */
-:root { --sc-raised: #1a1c24; --sc-pressed: #262935; --sc-mono: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+:root:root { --sc-raised: #1a1c24; --sc-pressed: #262935; --sc-mono: ui-monospace, "SFMono-Regular", Consolas, monospace; }
 .eq-n { color: var(--text); }
 .tl-tab[aria-selected="true"] { background: var(--mg-fill-3); }
