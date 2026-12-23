@@ -192,5 +192,10 @@
   const top = $(".top");
   if (top) top.insertBefore(box, $("#openFound"));
 
-  window.I18N = { lang, t, ionicName, enName: i => EN_NAMES[i] };
+  /* other files add their own words: I18N.add({ en: {...}, pt: {...} }) */
+  function add(words) { for (const k of ["en", "pt"]) Object.assign(S[k], words[k] || {}); }
+  /* numbers in the reader's language: 1,5 in Portuguese, 1.5 in English */
+  const nf = (v, o) => Number(v).toLocaleString(lang === "pt" ? "pt-PT" : "en", o);
+
+  window.I18N = { lang, t, add, nf, ionicName, enName: i => EN_NAMES[i] };
 })();
