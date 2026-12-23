@@ -168,7 +168,8 @@
       <div class="sheet-actions">
         <button class="btn primary" id="addCurrent">${T("addToFlask", { s: el.sym })}</button>
         <span class="muted small">${used.length ? T(used.length > 1 ? "inRecipesN" : "inRecipes1", { n: used.length }) : T("noRecipes")}</span>
-      </div>`;
+      </div>
+      ${window.Science ? window.Science.sheetHTML(el) : ""}`;
     $("#addCurrent").addEventListener("click", () => { addAtom(el.sym); });
     sheet.setAttribute("aria-hidden", "false");
     document.body.classList.add("sheet-open");
@@ -310,8 +311,8 @@
     return `
       <p class="kicker">${isNew ? T("newDiscovery") : T("youMade")}</p>
       <h2 id="resultTitle" class="formula">${formulaHTML(c.f, c.q)}</h2>
-      <p class="result-name">${c.name} ${typeBadge(c)}</p>
-      <p class="fact">${c.fact}</p>
+      <div class="spoiler" title="${T("reveal")}"><p class="result-name">${c.name} ${typeBadge(c)}</p>
+      <p class="fact">${c.fact}</p></div>
       <dl class="facts compact">
         <div><dt>${T("molarMass")}</dt><dd>${fmtMolar(mass)} g/mol</dd></div>
         <div><dt>${T("atomsL")}</dt><dd>${c.atoms}</dd></div>
@@ -377,7 +378,7 @@
   document.addEventListener("keydown", e => {
     const openM = document.querySelector('.modal[aria-hidden="false"]');
     if (e.key === "Tab" && openM) { // keep keyboard focus inside the open dialog
-      const f = [...openM.querySelectorAll("button, [href], input, [tabindex]:not([tabindex='-1'])")].filter(n => !n.disabled && n.offsetParent);
+      const f = [...openM.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")].filter(n => !n.disabled && n.offsetParent);
       if (f.length) {
         const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -408,7 +409,7 @@
   setMode(state.mode);
   /* used by the gallery look (gallery.js) */
   window.Atomix = {
-    add: addAtom, open: openSheet, found: state.found,
+    add: addAtom, open: openSheet, found: state.found, openModal, closeModal, toast,
     make(comp, q) { state.flask = { ...comp }; state.charge = q || 0; saveFlask(); if (state.mode !== "mix") setMode("mix"); mix(); }
   };
 })();
