@@ -1,0 +1,46 @@
+/* Atomix custom cursor: a small atom (nucleus dot + orbit ring with one electron).
+   Only on computers with a mouse. Uses each look's own colours, so it works on every branch. */
+:root {
+  --cur-ink: var(--text, #f4f4f6);
+  --cur-acc: var(--gl-accent-ink, var(--accent, #6cc4ff));
+}
+
+html.ax-cur-on, html.ax-cur-on * { cursor: none !important; }
+/* typing places keep the normal text cursor */
+html.ax-cur-on input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]),
+html.ax-cur-on textarea, html.ax-cur-on [contenteditable="true"] { cursor: text !important; }
+
+.ax-cur { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 2147483647;
+  opacity: 0; transition: opacity .2s; }
+html.ax-cur-on .ax-cur.is-in { opacity: 1; }
+html.ax-cur-on .ax-cur.is-text { opacity: 0; }
+
+.ax-cur__dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+  background: var(--cur-acc); box-shadow: 0 0 0 2px rgba(0,0,0,.55), 0 0 10px var(--cur-acc); }
+
+.ax-cur__ring { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  border: 1.5px solid var(--cur-ring, var(--cur-ink)); opacity: .75;
+  transition: width .18s ease, height .18s ease, margin .18s ease, border-color .18s, background .18s, opacity .18s; }
+.ax-cur__orbit { position: absolute; inset: -1.5px; border-radius: 50%; animation: ax-spin 1.6s linear infinite; }
+.ax-cur__e { position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+  background: var(--cur-ring, var(--cur-ink)); }
+.ax-cur__plus { position: absolute; inset: 0; display: grid; place-items: center; font: 700 15px/1 system-ui, sans-serif;
+  color: var(--cur-ring, var(--cur-ink)); opacity: 0; transition: opacity .15s; }
+
+/* over something you can click */
+.ax-cur.is-link .ax-cur__ring { width: 46px; height: 46px; margin: -23px 0 0 -23px; opacity: 1;
+  background: color-mix(in srgb, var(--cur-ring, var(--cur-ink)) 12%, transparent); }
+.ax-cur.is-link .ax-cur__orbit { animation-duration: .8s; }
+/* Mix mode: over an element tile, show a + (it adds the atom to the flask) */
+.ax-cur.is-add .ax-cur__plus { opacity: 1; }
+.ax-cur.is-add .ax-cur__dot { opacity: 0; }
+/* dragging the 3D model */
+.ax-cur.is-drag .ax-cur__ring { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-style: dashed; }
+/* press */
+.ax-cur.is-down .ax-cur__ring { width: 24px; height: 24px; margin: -12px 0 0 -12px; opacity: 1; }
+
+@keyframes ax-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ax-cur__orbit { animation: none; }
+  .ax-cur__ring { transition: none; }
+}
